@@ -484,12 +484,12 @@ std::string posix_block_storage::store_block(void* buffer, bool write_to_file, u
 }
 
 bool posix_block_storage::is_multi_tiered() {
-    // size_t base_suffix_start = base_directory.find_last_of("/");
-    // size_t stash_suffix_start = stash_directory.find_last_of("/");
-    // std::string base_prefix = base_directory.substr(0, base_suffix_start);
-    // std::string stash_prefix = stash_directory.substr(0, stash_suffix_start);
-    // return (base_prefix.compare(stash_prefix) != 0);
-    return false;
+    size_t base_suffix_start = base_directory.find_last_of("/");
+    size_t stash_suffix_start = stash_directory.find_last_of("/");
+    std::string base_prefix = base_directory.substr(0, base_suffix_start);
+    std::string stash_prefix = stash_directory.substr(0, stash_suffix_start);
+    const char *disallow_multitier = std::getenv("PRIVATEER_MULTITIER_DISABLE");
+    return (base_prefix.compare(stash_prefix) != 0) && !disallow_multitier;
 }
 
 std::pair<int,std::string> posix_block_storage::create_temporary_unique_block(
